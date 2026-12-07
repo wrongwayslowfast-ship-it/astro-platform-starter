@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Browse books, original artwork, novelty creations, and more from Fun by Arva Johnson LLC. Select product options and build a single order request." />
+  <title>Browse the Catalog | Fun by Arva Johnson LLC</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#f4f8ff;background:#061025;color-scheme:dark}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 60% 0,#153b71 0,#081b35 30%,#050b17 76%);min-height:100vh}
+    a{color:#9dd4ff}
+    button,input,select,textarea{font:inherit}
+    button,a,.selectable{touch-action:manipulation}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #94dcff;outline-offset:3px}
+    .wrap{width:min(1180px,92%);margin:0 auto}
+    header{position:sticky;top:0;z-index:30;background:rgba(5,13,29,.94);border-bottom:1px solid #284664;backdrop-filter:blur(10px)}
+    .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:12px 0}
+    .brand{font-weight:900;letter-spacing:.05em;font-size:clamp(.9rem,2.7vw,1.1rem);color:white;text-decoration:none}
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{font-weight:700;text-decoration:none;font-size:.94rem}
+    .pill{background:#0d76ca;color:white;padding:9px 12px;border-radius:999px}
+    .hero{padding:60px 0 38px}
+    .eyebrow{color:#84d5fa;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:800}
+    h1{font-size:clamp(2.25rem,6.4vw,4.8rem);line-height:1.05;max-width:820px;margin:13px 0 18px}
+    .lead{max-width:850px;font-size:clamp(1.05rem,2.1vw,1.3rem);line-height:1.55;color:#c8d9ed}
+    .notice{border:1px solid #41749e;background:#0c2844;border-radius:12px;padding:14px 18px;line-height:1.55;color:#e2f0fe;margin-top:20px}
+    .toolbar{display:grid;grid-template-columns:minmax(220px,2fr) minmax(180px,1fr);gap:12px;margin:22px 0}
+    .field{display:flex;flex-direction:column;gap:7px;font-weight:700;color:#d6e8fa}
+    input,select,textarea{width:100%;background:#f7fbff;color:#10253d;border:1px solid #8bacc8;border-radius:10px;padding:12px;min-height:46px}
+    select{cursor:pointer}
+    .results{color:#afc6da;margin-bottom:20px}
+    .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{background:#0e213c;border:1px solid #345275;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+    .image{height:235px;background:radial-gradient(circle at center,#254c81,#0a172d);display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .image img{width:100%;height:100%;object-fit:cover}
+    .glyph{font-size:4rem;opacity:.9}
+    .body{padding:18px;display:flex;flex-direction:column;gap:11px;flex:1}
+    .category{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;color:#84d5fa}
+    h2,h3,p{margin:0}
+    h2{font-size:1.6rem}
+    h3{font-size:1.3rem;line-height:1.2}
+    .desc{font-size:.94rem;line-height:1.5;color:#bcd0e5;flex:1}
+    .small{font-size:.82rem;color:#afc6da}
+    .action{display:block;text-align:center;background:#1687ff;border:0;color:white;border-radius:9px;padding:13px 14px;font-weight:800;text-decoration:none;cursor:pointer;min-height:47px}
+    .action:hover{background:#3b9dff}
+    .action.secondary{background:#173958;border:1px solid #5e8fc2}
+    .action.secondary:hover{background:#285275}
+    .action:disabled{background:#526577;cursor:not-allowed}
+    .subhead{margin:50px 0 14px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+    .cart{border:1px solid #447db0;background:#0b213b;border-radius:16px;padding:20px;scroll-margin-top:90px}
+    .cart-list{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+    .cart-item{background:#112d4f;border:1px solid #345578;padding:14px;border-radius:10px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+    .cart-title{font-weight:800}
+    .cart-controls{display:flex;align-items:center;gap:8px}
+    .qty{width:74px;min-height:40px;padding:7px}
+    .remove{background:transparent;color:#d8eaff;border:1px solid #7799bd;border-radius:8px;padding:9px;cursor:pointer}
+    .empty{color:#b7cce0;padding:14px 0}
+    .order-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .order-actions .action{min-width:175px}
+    .order-actions button{flex:1}
+    .fine{font-size:.87rem;color:#b6cbe0;line-height:1.5;margin-top:13px}
+    footer{border-top:1px solid #27405b;padding:32px 0;margin-top:55px;color:#b5c7dd;line-height:1.6}
+    .floating{position:fixed;right:14px;bottom:16px;z-index:20;box-shadow:0 6px 30px rgba(0,0,0,.4);border-radius:99px;background:#1687ff;color:white;text-decoration:none;padding:14px 18px;font-weight:900}
+    @media(max-width:950px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.catalog{grid-template-columns:1fr}.image{height:280px}.toolbar{grid-template-columns:1fr}.hero{padding-top:42px}.nav{align-items:flex-start}.cart-item{grid-template-columns:1fr}.floating{bottom:8px;right:8px;padding:11px 15px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">FUN BY ARVA JOHNSON LLC</a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/catalog/" aria-current="page">Catalog</a>
+        <a href="#order" class="pill">Order request <span id="nav-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">Original creations · Stormborn &amp; beyond</div>
+      <h1 id="page-title">Browse. Choose. Build your order.</h1>
+      <p class="lead">Explore original artwork, books, calendars and novelty ideas. Pick formats and quantities in one place—no endless rows of payment buttons.</p>
+      <div class="notice"><strong>How ordering works:</strong> You can build an order request here. For artwork, calendars and novelty items, we confirm pricing, availability and delivery details by email before sending a secure PayPal invoice. <strong>No payment is taken on this page.</strong> Books open Amazon's own product pages.</div>
+    </section>
+    <section aria-labelledby="products-heading">
+      <h2 id="products-heading">Browse the catalog</h2>
+      <div class="toolbar">
+        <label class="field">Search products <input id="search" type="search" autocomplete="off" placeholder="Search artwork, books, calendar..." /></label>
+        <label class="field">Category <select id="category"><option value="All">All categories</option></select></label>
+      </div>
+      <p class="results" id="results" aria-live="polite">Loading catalog…</p>
+      <div class="catalog" id="catalog"></div>
+    </section>
+    <section id="order" aria-labelledby="order-heading">
+      <div class="subhead"><h2 id="order-heading">Build an order request</h2><span id="cart-count" class="small">0 items</span></div>
+      <div class="cart">
+        <p class="fine">Select products above to assemble one request. We will reply with a quote and availability details before you pay. This is not an automatic purchase or reservation.</p>
+        <ul class="cart-list" id="cart-items"></ul>
+        <p class="empty" id="empty">No products selected yet. Add an artwork, custom commission, calendar or novelty item above.</p>
+        <label class="field" for="notes">Notes, customization or shipping questions <textarea id="notes" rows="3" placeholder="Tell us colors, personalization requests, sizes, or where the order will be delivered. Please do not enter card details."></textarea></label>
+        <div class="order-actions">
+          <button type="button" id="send" class="action" disabled>Email order request</button>
+          <button type="button" id="copy" class="action secondary" disabled>Copy request</button>
+          <button type="button" id="clear" class="action secondary" disabled>Clear selections</button>
+        </div>
+        <p id="feedback" class="fine" role="status"></p>
+        <p class="fine">When your request is reviewed, Fun by Arva Johnson LLC can send a PayPal invoice with the agreed price. The website does not collect payment information. Amazon book purchases are handled separately by Amazon.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 Fun by Arva Johnson LLC · Original creations · <a href="/">Home</a> · <a href="mailto:funbyarvajohnsonjohnson@gmail.com">Contact us</a></div></footer>
+  <a class="floating" href="#order">Request cart · <span id="float-count">0</span></a>
+  <script is:inline>
+    (function () {
+      'use strict';
+      const products = [{"id":"art-01","title":"Original artwork 01","category":"Artwork","description":"Artwork from the existing Fun by Arva Johnson gallery. Select a format to request a price and availability.","image":"https://raw.githubusercontent.com/wrongwayslowfast-ship-it/astro-platform-starter/main/file_000000002d2c81f99dedd4f22c23e307.png","mode":"quote","options":["Digital artwork file","Print — 8 × 10 in","Print — 11 × 14 in","Print — 16 × 20 in","Framed print — ask for options"]},{"id":"art-02","title":"Original artwork 02","category":"Artwork","description":"Artwork from the existing Fun by Arva Johnson gallery. Select a format to request a price and availability.","image":"https://raw.githubusercontent.com/wrongwayslowfast-ship-it/astro-platform-starter/main/file_00000000408081f9890c762acb036e38.png","mode":"quote","options":["Digital artwork file","Print — 8 × 10 in","Print — 11 × 14 in","Print — 16 × 20 in","Framed print — ask for options"]},{"id":"art-03","title":"Original artwork 03","category":"Artwork","description":"Artwork from the existing Fun by Arva Johnson gallery. Select a format to request a price and availability.","image":"https://raw.githubusercontent.com/wrongwayslowfast-ship-it/astro-platform-starter/main/file_00000000638481f9bea5d232b22c154d.png","mode":"quote","options":["Digital artwork file","Print — 8 × 10 in","Print — 11 × 14 in","Print — 16 × 20 in","Framed print — ask for options"]},{"id":"art-04","title":"Original artwork 04","category":"Artwork","description":"Artwork from the existing Fun by Arva Johnson gallery. Select a format to request a price and availability.","image":"https://raw.githubusercontent.com/wrongwayslowfast-ship-it/astro-platform-starter/main/file_00000000782081f99b139b32ed8e6e94.png","mode":"quote","options":["Digital artwork file","Print — 8 × 10 in","Print — 11 × 14 in","Print — 16 × 20 in","Framed print — ask for options"]},{"id":"art-05","title":"Original artwork 05","category":"Artwork","description":"Artwork from the existing Fun by Arva Johnson gallery. Select a format to request a price and availability.","image":"https://raw.githubusercontent.com/wrongwayslowfast-ship-it/astro-platform-starter/main/file_000000008ae871f5b2f5c530992b8c67.png","mode":"quote","options":["Digital artwork file","Print — 8 × 10 in","Print — 11 × 14 in","Print — 16 × 20 in","Framed print — ask for options"]},{"id":"art-06","title":"Original artwork 06","category":"Artwork","description":"Artwork from the existing Fun by Arva Johnson gallery. Select a format to request a price and availability.","image":"https://raw.githubusercontent.com/wrongwayslowfast-ship-it/astro-platform-starter/main/file_00000000c998722fbde1e26fb82fd59f.png","mode":"quote","options":["Digital artwork file","Print — 8 × 10 in","Print — 11 × 14 in","Print — 16 × 20 in","Framed print — ask for options"]},{"id":"art-07","title":"Original artwork 07","category":"Artwork","description":"Artwork from the existing Fun by Arva Johnson gallery. Select a format to request a price and availability.","image":"https://raw.githubusercontent.com/wrongwayslowfast-ship-it/astro-platform-starter/main/file_00000000d08081f99a9f69c66958c113.png","mode":"quote","options":["Digital artwork file","Print — 8 × 10 in","Print — 11 × 14 in","Print — 16 × 20 in","Framed print — ask for options"]},{"id":"art-08","title":"Original artwork 08","category":"Artwork","description":"Artwork from the existing Fun by Arva Johnson gallery. Select a format to request a price and availability.","image":"https://raw.githubusercontent.com/wrongwayslowfast-ship-it/astro-platform-starter/main/file_00000000dbe871f5ad8f530f6862788c.png","mode":"quote","options":["Digital artwork file","Print — 8 × 10 in","Print — 11 × 14 in","Print — 16 × 20 in","Framed print — ask for options"]},{"id":"book-1","title":"Book 1","category":"Books","description":"Book link currently listed on our website. Purchase and availability are handled by Amazon.","image":null,"mode":"external","url":"https://www.amazon.com/dp/B0GNHXRXF2","details":"Amazon ASIN B0GNHXRXF2"},{"id":"book-2","title":"Book 2","category":"Books","description":"Book link currently listed on our website. Purchase and availability are handled by Amazon.","image":null,"mode":"external","url":"https://www.amazon.com/dp/B0GGJ6C3NQ","details":"Amazon ASIN B0GGJ6C3NQ"},{"id":"book-3","title":"Book 3","category":"Books","description":"Book link currently listed on our website. Purchase and availability are handled by Amazon.","image":null,"mode":"external","url":"https://www.amazon.com/dp/B0GNHY2CR2","details":"Amazon ASIN B0GNHY2CR2"},{"id":"book-4","title":"Book 4","category":"Books","description":"Book link currently listed on our website. Purchase and availability are handled by Amazon.","image":null,"mode":"external","url":"https://www.amazon.com/dp/B0GGQLXPLJ","details":"Amazon ASIN B0GGQLXPLJ"},{"id":"book-5","title":"Book 5","category":"Books","description":"Book link currently listed on our website. Purchase and availability are handled by Amazon.","image":null,"mode":"external","url":"https://www.amazon.com/dp/B0H54JBXSV","details":"Amazon ASIN B0H54JBXSV"},{"id":"book-6","title":"Book 6","category":"Books","description":"Book link currently listed on our website. Purchase and availability are handled by Amazon.","image":null,"mode":"external","url":"https://www.amazon.com/dp/B0H2HLCG5Y","details":"Amazon ASIN B0H2HLCG5Y"},{"id":"book-7","title":"Book 7","category":"Books","description":"Book link currently listed on our website. Purchase and availability are handled by Amazon.","image":null,"mode":"external","url":"https://www.amazon.com/dp/B0GZSJPNLM","details":"Amazon ASIN B0GZSJPNLM"},{"id":"calendar-2027","title":"2027 Limited First Edition Calendar","category":"Calendars","description":"Original twelve-month art calendar featured on our website. The planned first run is 20 copies; confirm availability before ordering.","mode":"quote","options":["One calendar","Multiple calendars — request quote","Gift order — request details"]},{"id":"novelty-1","title":"Fart in a Jar","category":"Novelty","description":"Novelty product concept featured on our website. Ask about current availability, fulfillment, and shipping before paying.","mode":"quote","options":["Check availability","Ask about gift options","Request custom order"]},{"id":"novelty-2","title":"Burp in a Jar","category":"Novelty","description":"Novelty product concept featured on our website. Ask about current availability, fulfillment, and shipping before paying.","mode":"quote","options":["Check availability","Ask about gift options","Request custom order"]},{"id":"novelty-3","title":"Sneeze in a Jar","category":"Novelty","description":"Novelty product concept featured on our website. Ask about current availability, fulfillment, and shipping before paying.","mode":"quote","options":["Check availability","Ask about gift options","Request custom order"]},{"id":"custom-art","title":"Custom original artwork","category":"Custom Orders","description":"Describe your idea and request a custom creation. A quote and the finished scope are confirmed before payment.","mode":"quote","options":["Fantasy or creature artwork","Portrait-inspired artwork","Custom creative project","Digital or print options"]},{"id":"spiderborn","title":"Spiderborn","category":"Concepts","description":"Creature concepts, dark fantasy, and horror-inspired artwork featured on the website. This is a creative showcase, not a listed retail product.","mode":"showcase"},{"id":"games","title":"Stormborn Games concepts","category":"Concepts","description":"Game worlds and mechanics in development. Explore the creative work; no product purchase is offered here.","mode":"showcase"},{"id":"records","title":"Stormborn Records","category":"Concepts","description":"Original music in development. Releases and licensing are not yet offered for sale in this catalog.","mode":"showcase"}];
+      const storageKey = 'fbaj-catalog-order-v1';
+      const byId = new Map(products.map(function(p){return [p.id,p];}));
+      let cart = [];
+      try {
+        const stored = JSON.parse(localStorage.getItem(storageKey)||'[]');
+        if (Array.isArray(stored)) cart=stored.filter(function(c){return byId.has(c.id) && byId.get(c.id).mode==='quote' && typeof c.option==='string' && Number.isFinite(c.qty) && c.qty>0 && c.qty<=99;});
+      } catch(e) { cart=[]; }
+      const $ = function(id){return document.getElementById(id);};
+      const categories=[...new Set(products.map(function(p){return p.category;}))];
+      categories.forEach(function(c){const o=document.createElement('option');o.value=c;o.textContent=c;$('category').appendChild(o);});
+      function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+      function glyphFor(p){return p.category==='Books'?'📚':p.category==='Calendars'?'🗓️':p.category==='Novelty'?'🎁':p.category==='Custom Orders'?'🎨':p.id==='spiderborn'?'🕷️':p.id==='games'?'🎮':'🎵';}
+      function save(){try{localStorage.setItem(storageKey,JSON.stringify(cart));}catch(e){}}
+      function renderCatalog(){
+        const query=$('search').value.trim().toLowerCase(), filter=$('category').value;
+        const shown=products.filter(function(p){return (filter==='All'||p.category===filter) && (p.title+' '+p.description+' '+p.category).toLowerCase().includes(query);});
+        $('results').textContent=shown.length+' of '+products.length+' listings · books use Amazon; other selections request a quote';
+        const grid=$('catalog');grid.replaceChildren();
+        if(!shown.length){grid.appendChild(node('p','empty','No matching listings. Try another search or category.'));return;}
+        shown.forEach(function(p){
+          const card=node('article','card');
+          const image=node('div','image');
+          if(p.image){const img=node('img');img.src=p.image;img.alt=p.title+' — original gallery artwork';img.loading='lazy';image.appendChild(img);}
+          else image.appendChild(node('div','glyph',glyphFor(p)));
+          card.appendChild(image);
+          const body=node('div','body');
+          body.appendChild(node('div','category',p.category));
+          body.appendChild(node('h3','',p.title));
+          body.appendChild(node('p','desc',p.description));
+          if(p.details)body.appendChild(node('p','small',p.details));
+          if(p.mode==='quote'){
+            const label=node('label','field','Select an option');
+            const sel=node('select');
+            sel.setAttribute('aria-label','Select an option for '+p.title);
+            p.options.forEach(function(choice){const o=document.createElement('option');o.value=choice;o.textContent=choice;sel.appendChild(o);});
+            label.appendChild(sel);body.appendChild(label);
+            const btn=node('button','action','Add to order request');btn.type='button';
+            btn.addEventListener('click',function(){add(p.id,sel.value);});
+            body.appendChild(btn);
+          } else if(p.mode==='external'){
+            const link=node('a','action','View book on Amazon');link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';body.appendChild(link);
+          } else {
+            body.appendChild(node('p','small','Creative showcase · not currently for sale'));
+          }
+          card.appendChild(body);grid.appendChild(card);
+        });
+      }
+      function add(id,option){
+        const existing=cart.find(function(c){return c.id===id&&c.option===option;});
+        if(existing){existing.qty=Math.min(99,existing.qty+1);}else{cart.push({id:id,option:option,qty:1});}
+        save();renderCart();
+        $('feedback').textContent='Added to your order request. You can keep browsing or review the cart below.';
+      }
+      function renderCart(){
+        const ul=$('cart-items');ul.replaceChildren();
+        let sum=0;
+        cart.forEach(function(item,i){
+          const p=byId.get(item.id);sum+=item.qty;
+          const li=node('li','cart-item');
+          const info=node('div');info.appendChild(node('p','cart-title',p.title));info.appendChild(node('p','small',item.option));li.appendChild(info);
+          const controls=node('div','cart-controls');
+          const q=node('input','qty');q.type='number';q.min='1';q.max='99';q.step='1';q.value=String(item.qty);q.setAttribute('aria-label','Quantity for '+p.title+' '+item.option);
+          q.addEventListener('change',function(){item.qty=Math.min(99,Math.max(1,parseInt(q.value,10)||1));save();renderCart();});
+          const remove=node('button','remove','Remove');remove.type='button';remove.setAttribute('aria-label','Remove '+p.title+' '+item.option);remove.addEventListener('click',function(){cart.splice(i,1);save();renderCart();});
+          controls.appendChild(q);controls.appendChild(remove);li.appendChild(controls);ul.appendChild(li);
+        });
+        $('empty').hidden=cart.length>0;
+        $('cart-count').textContent=sum+' item'+(sum===1?'':'s');
+        $('nav-count').textContent=String(sum);$('float-count').textContent=String(sum);
+        ['send','copy','clear'].forEach(function(id){$(id).disabled=!cart.length;});
+      }
+      function summary(){
+        const lines=['Fun by Arva Johnson LLC — product request','','Please confirm pricing, availability, delivery and PayPal invoicing for:',''];
+        cart.forEach(function(c,i){lines.push((i+1)+'. '+byId.get(c.id).title+' | '+c.option+' | Quantity: '+c.qty);});
+        const notes=$('notes').value.trim();
+        if(notes)lines.push('','Additional instructions:',notes);
+        lines.push('','Please reply with a final quote. I understand no payment has been collected.');
+        return lines.join('\n');
+      }
+      $('search').addEventListener('input',renderCatalog);
+      $('category').addEventListener('change',renderCatalog);
+      $('send').addEventListener('click',function(){
+        if(!cart.length)return;
+        const subject=encodeURIComponent('Product request — Fun by Arva Johnson LLC');
+        const body=encodeURIComponent(summary());
+        window.location.href='mailto:funbyarvajohnsonjohnson@gmail.com?subject='+subject+'&body='+body;
+        $('feedback').textContent='Your email app should open with the request. Please send the message to complete the request; no payment has been taken.';
+      });
+      $('copy').addEventListener('click',async function(){
+        if(!cart.length)return;
+        try{await navigator.clipboard.writeText(summary());$('feedback').textContent='Order request copied. Paste it into an email or message to Fun by Arva Johnson LLC.';}
+        catch(e){$('feedback').textContent='Copy was unavailable in this browser. Use the email request option instead.';}
+      });
+      $('clear').addEventListener('click',function(){cart=[];save();renderCart();$('feedback').textContent='Selections cleared.';});
+      renderCatalog();renderCart();
+    })();
+  </script>
+</body>
+</html>
