@@ -190,49 +190,41 @@
       line-height: 1.6;
     }
 
-    .spider-card {
-      border-color: rgba(151,106,255,.5);
-      background: linear-gradient(145deg, rgba(64,24,111,.42), rgba(14,19,45,.8));
+    .studio-card {
+      border-color: rgba(101,202,255,.52);
+      background: linear-gradient(145deg, #14324c, #0b1626);
     }
 
-    .spiderborn {
+    .studio-spotlight {
       position: relative;
-      overflow: hidden;
       border-radius: 18px;
-      padding: 38px;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(102,67,180,.32), transparent 35%),
-        linear-gradient(135deg, #160d29, #07101f 60%, #02050c);
-      border: 1px solid rgba(151,106,255,.55);
-      box-shadow: inset 0 0 50px rgba(42,20,80,.35);
+      padding: clamp(19px, 5vw, 38px);
+      background: radial-gradient(ellipse at top right, #174367, #0b1625 65%);
+      border: 1px solid #4e83a8;
+      scroll-margin-top: 16px;
     }
 
-    .spiderborn::after {
-      content: "🕸️";
-      position: absolute;
-      right: 18px;
-      top: 8px;
-      font-size: clamp(5rem, 15vw, 9rem);
-      opacity: .12;
-      transform: rotate(8deg);
-      pointer-events: none;
+    .studio-wordmark { color: #a4e0ff; font-weight: 700; letter-spacing: .13em; font-size: .82rem; }
+    .studio-spotlight h2 { margin: .35rem 0 .7rem; font-size: clamp(1.85rem, 6vw, 3.4rem); }
+    .studio-spotlight p { max-width: 67ch; line-height: 1.55; overflow-wrap: anywhere; }
+    .studio-spotlight strong { color: #d2efff; }
+    .studio-enter {
+      display: inline-flex;
+      max-width: 100%;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: .65rem .9rem;
+      border-radius: 9px;
+      color: #081423;
+      background: #9cdeff;
+      border: 1px solid #d8f3ff;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
     }
-
-    .spider-icon {
-      font-size: 2rem;
-      letter-spacing: .3rem;
-      margin-bottom: 8px;
-    }
-
-    .spiderborn h2 {
-      margin-top: 0;
-      margin-bottom: 14px;
-      font-size: clamp(2rem, 6vw, 3.4rem);
-    }
-
-    .spiderborn strong {
-      color: #d9c7ff;
-    }
+    .studio-enter:hover { background: #bfeaff; }
+    .studio-enter:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 
     .spotlight {
       border-radius: 18px;
@@ -326,35 +318,28 @@
             </p>
           </div>
 
-          <div class="card spider-card">
-            <h3>Spiderborn 🕷️</h3>
-            <p>
-              A web-spun extension of Stormborn creativity — eerie creature art,
-              dark fantasy, horror energy and strange original ideas crawling
-              out of the creative web.
-            </p>
+          <div class="card studio-card">
+            <h3>Stormborn Studios</h3>
+            <p>Our music production workspace, with five official vocal performers and music video tools in development.</p>
+            <a class="book-link" href="#stormborn-studios">Explore Stormborn Studios</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="stormborn-studios" aria-labelledby="stormborn-studios-title">
       <div class="wrap">
-        <div class="spiderborn">
-          <div class="spider-icon" aria-hidden="true">🕷️ 🕸️ 🕷️</div>
-          <h2>Spiderborn</h2>
-          <p class="intro">
-            Where Stormborn gets tangled in the web. Spiderborn brings together
-            creature concepts, dark imagination, horror-inspired art and original
-            designs with a strange webbed edge.
-          </p>
-          <p>
-            <strong>Spiderborn v3.20.1 — plugged into the web.</strong>
-          </p>
+        <div class="studio-spotlight">
+          <p class="studio-wordmark"><span aria-hidden="true">ϟ</span> STORMBORN RECORDS / CREATIVE STUDIO</p>
+          <h2 id="stormborn-studios-title">Stormborn Studios</h2>
+          <p>Stormborn Studios is our separate music production workspace. Audition sounds, arrange and mix audio, and export WAVs. Music video production is in development; storyboard planning is available today, but video generation, lip sync, and synchronized video export are not.</p>
+          <p><strong>Five official vocal performers:</strong> Stormborn, Atlas, Ava Rose, Luna, and Ember. The private Studio has an approved audition recording for each voice.</p>
+          <p><strong>Planned membership: $19.99 USD per month.</strong> Enrollment is not open yet.</p>
+          <a class="studio-enter" href="https://stormbornstudios.netlify.app/" aria-describedby="studio-access-note">Enter Stormborn Studios</a>
+          <p id="studio-access-note">Opens the separate, private Studio. Existing access is required.</p>
         </div>
       </div>
     </section>
-
 
     <section id="new-creations">
       <div class="wrap">
